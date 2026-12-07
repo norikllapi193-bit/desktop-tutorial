@@ -1,15 +1,21 @@
-var students=['Norik','Sidrit','Andi']
+function printNames(){
+    document.write("Norik");
+    document.write("<br>");
+    setTimeout(function (){document.write("Andi")},3000)
+    document.write("Sidrit")
 
-var name_input=document.getElementById("name_input")
-
-var btnAdd=document.getElementById("btnAdd")
-var btnShow=document.getElementById("btnShow")
-
-btnAdd.onclick=function(){
-    students.push(name_input.value)
 }
-btnShow.onclick=function(){
-    for (var i=0;i<students.length;i++){
-        document.write(students[i]+"<br>")
-    }
+printNames()
+var colors=["blueviolet","orangered","aqua","lime"];
+
+function changeBGColor(){
+    document.querySelector('body').style.background= colors [Math.floor(Math.random()*colors.length)]
 }
+
+var Name=["lorik","gerti","lisi","mali"];
+
+function changeNames(){
+    document.querySelector('p').innerHTML= Name [Math.floor(Math.random()*Name.length)]
+}
+setInterval(changeBGColor(),1000)
+setInterval(changeNames(),1000)
