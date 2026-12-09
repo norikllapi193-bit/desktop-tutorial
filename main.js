@@ -1,21 +1,27 @@
-function printNames(){
-    document.write("Norik");
-    document.write("<br>");
-    setTimeout(function (){document.write("Andi")},3000)
-    document.write("Sidrit")
-
+var circle=document.getElementById("circle")
+var timeStart=new Date().getTime()
+var showTime=document.getElementById("time")
+function showCircle(){
+    circle.style.display="block";
+    circle.style.top=Math.random()*500+'px';
+    circle.style.left=Math.random()*900+'px';
+    circle.style.backgroundColor=randomColor()
+    timeStart=new Date().getTime()
 }
-printNames()
-var colors=["blueviolet","orangered","aqua","lime"];
-
-function changeBGColor(){
-    document.querySelector('body').style.background= colors [Math.floor(Math.random()*colors.length)]
+showCircle()
+circle.onclick=function(){
+    circle.style.display="none";
+    setTimeout(showCircle,1000)
+var timeEnd=new Date().getTime()
+var time=(timeEnd-timeStart)/1000
+showTime=innerHTML=time +'s'
 }
 
-var Name=["lorik","gerti","lisi","mali"];
-
-function changeNames(){
-    document.querySelector('p').innerHTML= Name [Math.floor(Math.random()*Name.length)]
+function randomColor(){
+    var s='0123456789ABCDEF'
+    var color='#'
+    for(var i=0;i<6;i++){
+        color=color+ s[Math.floor(Math.random()* 16)]
+    }
+    return color
 }
-setInterval(changeBGColor(),1000)
-setInterval(changeNames(),1000)
